@@ -40,7 +40,7 @@ class StudentProfile(models.Model):
     )
     bio = models.TextField(blank=True,null=True)
     education = models.CharField(max_length=255, blank=True,null=True)
-    skills = models.CharField(max_length=255, blank=True,null=True)
+    skills = models.CharField(max_length=255, blank=True,null=True) 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -67,3 +67,5 @@ def create_student_profile(sender,instance,created,**kwargs):
 post_save.connect(create_triner_profile,sender=User)
 
 post_save.connect(create_student_profile,sender=User)
+
+

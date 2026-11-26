@@ -48,5 +48,6 @@ class TrainerProfileRetrieveUpdateView(APIView):
         else:
 
             return Response (serializer_instance.errors)
+        
 
     
