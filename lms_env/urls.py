@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from rest_framework.authtoken.views import ObtainAuthToken
 
-from accounts.views import TrainerSignupView,TrainerProfileRetrieveUpdateView
+from accounts.views import TrainerSignupView,TrainerProfileRetrieveUpdateView,StudentSignupView,StudentProfileRetrieveUpdateView
 from course_management.views import CourseListCreateView
 from course_management.views import CourseRetrieveUpdateDeleteView
 from module_management.views import ModuleCreateView,ModuleRetrieveUpdateDeleteView
@@ -45,6 +45,10 @@ urlpatterns = [
     #lesson management
     path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
     path("lesson/<int:pk>/",LessonRetrieveUpdateDestoryView.as_view()),
+
+    #student
+    path("student/signup/",StudentSignupView.as_view()),
+    path("student/profile/",StudentProfileRetrieveUpdateView.as_view()),
 
     
 ]
