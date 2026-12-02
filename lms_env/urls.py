@@ -23,7 +23,8 @@ from course_management.views import CourseListCreateView
 from course_management.views import CourseRetrieveUpdateDeleteView
 from module_management.views import ModuleCreateView,ModuleRetrieveUpdateDeleteView
 from lesson_management.views import LessonCreateView,LessonRetrieveUpdateDestoryView
-
+from entrollement_management.views import EntrollmentListView,EntrollmentCreateView
+from review_management.views import ReviewCreateView,ReviewListView,RetrieveUpdateDestroyAPIView
 urlpatterns = [
     path('admin/', admin.site.urls),
     
@@ -38,6 +39,7 @@ urlpatterns = [
 
     path("course/<int:pk>/",CourseRetrieveUpdateDeleteView.as_view()),
 
+
     #Module management
     path("course/<int:pk>/module/",ModuleCreateView.as_view()),
     path("module/<int:pk>/",ModuleRetrieveUpdateDeleteView.as_view()),
@@ -49,6 +51,15 @@ urlpatterns = [
     #student
     path("student/signup/",StudentSignupView.as_view()),
     path("student/profile/",StudentProfileRetrieveUpdateView.as_view()),
+
+    #enrollment
+    path("entrollment/",EntrollmentListView.as_view()),
+    path("course/<int:pk>/entrollment/",EntrollmentCreateView.as_view()),
+
+    #review
+    path("review/",ReviewCreateView.as_view()),
+    path("review-list/",ReviewListView.as_view()),
+    path("review/<int:pk>/",RetrieveUpdateDestroyAPIView.as_view()),
 
     
 ]
